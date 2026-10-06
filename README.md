@@ -24,24 +24,6 @@ This repository follows the structure of the official 2026 cohort while keeping 
 | Capstone 1 | Capstone Project | ⬜ Upcoming |
 | Capstone 2 | Capstone Project | ⬜ Upcoming |
 
-## Repository structure
-
-```text
-.
-├── 01-intro/
-│   ├── README.md
-│   └── homework.ipynb
-├── 02-regression/
-│   ├── README.md
-│   └── homework.ipynb
-├── .gitignore
-├── LICENSE
-├── README.md
-└── requirements.txt
-```
-
-New module folders will be added as the course progresses rather than keeping empty directories in the repository.
-
 ## Running the notebooks
 
 Create and activate a virtual environment:
@@ -68,7 +50,7 @@ jupyter lab
 
 The current homework notebooks load the pinned **2026 Car Fuel Efficiency** dataset directly from the official DataTalksClub repository, so the dataset is not duplicated in this repository.
 
-Dependencies and repository structure will be extended as later modules introduce additional tools.
+Dependencies will be extended as later modules introduce additional tools.
 
 ## Disclaimer
 
