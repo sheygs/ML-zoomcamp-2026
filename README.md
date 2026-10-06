@@ -26,25 +26,25 @@ This repository follows the structure of the official 2026 cohort while keeping 
 
 ## Running the notebooks
 
-Create and activate a virtual environment:
+This repository uses [uv](https://docs.astral.sh/uv/) for Python environment and dependency management.
+
+After installing `uv`, set up the project environment and dependencies:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+uv sync
 ```
 
-On Windows:
+This creates the project virtual environment at `.venv` and generates `uv.lock` if it does not already exist.
 
-```powershell
-.venv\Scripts\activate
-```
-
-Install the current dependencies and start JupyterLab:
+Start JupyterLab with:
 
 ```bash
-pip install -r requirements.txt
-jupyter lab
+uv run jupyter lab
 ```
+
+There is no need to activate the virtual environment manually when using `uv run`.
+
+Project dependencies are declared in `pyproject.toml`. The generated `uv.lock` file should be committed so the same resolved dependency versions can be reproduced across machines.
 
 ## Data
 
