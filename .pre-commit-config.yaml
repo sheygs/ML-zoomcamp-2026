@@ -1,0 +1,14 @@
+repos:
+  - repo: local
+    hooks:
+      # Use uv.lock so hooks, command-line checks, and CI share one Ruff version.
+      - id: ruff-check
+        name: Ruff lint
+        entry: uv run --locked ruff check --fix
+        language: system
+        types_or: [python, pyi, jupyter]
+      - id: ruff-format
+        name: Ruff format
+        entry: uv run --locked ruff format
+        language: system
+        types_or: [python, pyi, jupyter]
