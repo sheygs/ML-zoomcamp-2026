@@ -46,6 +46,42 @@ There is no need to activate the virtual environment manually when using `uv run
 
 Project dependencies are declared in `pyproject.toml`. The generated `uv.lock` file should be committed so the same resolved dependency versions can be reproduced across machines.
 
+## Linting and formatting
+
+[Ruff](https://docs.astral.sh/ruff/) checks and formats Python files and the code cells in Jupyter notebooks (`.ipynb`) directly. The development tools are installed by `uv sync`, and their versions are recorded in `uv.lock`.
+
+Run the checks from the repository root:
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+```
+
+Apply automatic lint fixes and formatting:
+
+```bash
+uv run ruff check --fix .
+uv run ruff format .
+```
+
+The rules cover common Python errors, unused names, import order, potential bugs, and Python 3.11 upgrades. Imports may appear later within notebook cells. Ruff edits code cells while preserving Markdown, outputs, and notebook metadata; it does not execute the notebooks.
+
+Install the Git hook once per clone to run these tools automatically on staged Python files and notebooks before committing:
+
+```bash
+uv run pre-commit install
+```
+
+To check all tracked files with the hooks:
+
+```bash
+uv run pre-commit run --all-files
+```
+
+If a hook changes a file, review and stage the changes before committing again. The hooks use the same locked Ruff version as the command-line tools. GitHub Actions checks linting and formatting on pushes and pull requests without applying fixes.
+
+For notebook reproducibility, also restart the kernel and run all cells in order. As reusable analysis code grows, move it into Python modules where it can be tested independently. Notebook outputs are retained here as part of the homework solutions.
+
 ## Data
 
 The homework notebooks load the **2026 Car Fuel Efficiency** dataset from [`data/car_fuel_efficiency_2026.csv`](./data/car_fuel_efficiency_2026.csv). Both notebooks share this local copy and can run without downloading the dataset.
