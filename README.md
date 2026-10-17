@@ -9,20 +9,21 @@ This repository follows the structure of the official 2026 cohort while keeping 
 
 ## Progress
 
-| Module     | Topic                                               | Status       |
-| ---------- | --------------------------------------------------- | ------------ |
-| 01         | [Introduction to Machine Learning](./01-intro/)     | ✅ Completed |
-| 02         | [Machine Learning for Regression](./02-regression/) | ✅ Completed |
-| 03         | Machine Learning for Classification                 | ⬜ Upcoming  |
-| 04         | Evaluation Metrics for Classification               | ⬜ Upcoming  |
-| 05         | Deploying Machine Learning Models                   | ⬜ Upcoming  |
-| 06         | Decision Trees and Ensemble Learning                | ⬜ Upcoming  |
-| Midterm    | Midterm Project                                     | ⬜ Upcoming  |
-| 08         | Neural Networks and Deep Learning                   | ⬜ Upcoming  |
-| 09         | Serverless Deep Learning                            | ⬜ Upcoming  |
-| 10         | Kubernetes and TensorFlow Serving                   | ⬜ Upcoming  |
-| Capstone 1 | Capstone Project                                    | ⬜ Upcoming  |
-| Capstone 2 | Capstone Project                                    | ⬜ Upcoming  |
+| Module     | Topic                                                            | Status       |
+| ---------- | ---------------------------------------------------------------- | ------------ |
+| 01         | [Introduction to Machine Learning](./01-intro/)                  | ✅ Completed |
+| 02         | [Machine Learning for Regression](./02-regression/)              | ✅ Completed |
+| 03         | [Machine Learning for Classification](./03-classification)       | ✅ Completed |
+| 03         | [Machine Learning for Classification](./03-classification)       | ✅ Completed |
+| 04         | [Evaluation Metrics for Classification](./04-evaluation-metrics) | ✅ Completed |
+| 05         | Deploying Machine Learning Models                                | ⬜ Upcoming  |
+| 06         | Decision Trees and Ensemble Learning                             | ⬜ Upcoming  |
+| Midterm    | Midterm Project                                                  | ⬜ Upcoming  |
+| 08         | Neural Networks and Deep Learning                                | ⬜ Upcoming  |
+| 09         | Serverless Deep Learning                                         | ⬜ Upcoming  |
+| 10         | Kubernetes and TensorFlow Serving                                | ⬜ Upcoming  |
+| Capstone 1 | Capstone Project                                                 | ⬜ Upcoming  |
+| Capstone 2 | Capstone Project                                                 | ⬜ Upcoming  |
 
 ## Running the notebooks
 
