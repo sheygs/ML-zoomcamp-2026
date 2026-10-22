@@ -14,9 +14,8 @@ This repository follows the structure of the official 2026 cohort while keeping 
 | 01         | [Introduction to Machine Learning](./01-intro/)                  | ✅ Completed |
 | 02         | [Machine Learning for Regression](./02-regression/)              | ✅ Completed |
 | 03         | [Machine Learning for Classification](./03-classification)       | ✅ Completed |
-| 03         | [Machine Learning for Classification](./03-classification)       | ✅ Completed |
-| 04         | [Evaluation Metrics for Classification](./04-evaluation-metrics) | ✅ Completed |
-| 05         | Deploying Machine Learning Models                                | ⬜ Upcoming  |
+| 04         | [Evaluation Metrics for Classification](./04-evaluation)         | ✅ Completed |
+| 05         | [Deploying Machine Learning Models](./05-deployment)             | ✅ Completed |
 | 06         | Decision Trees and Ensemble Learning                             | ⬜ Upcoming  |
 | Midterm    | Midterm Project                                                  | ⬜ Upcoming  |
 | 08         | Neural Networks and Deep Learning                                | ⬜ Upcoming  |
