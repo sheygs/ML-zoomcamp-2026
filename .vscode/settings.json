@@ -1,0 +1,5 @@
+{
+  // 05-deployment's base image is fixed by the assignment (Question 5), and that
+  // frozen tag never receives Debian patches, so the summary warning can't be fixed.
+  "docker.lsp.experimental.scout.criticalHighVulnerabilities": false
+}
