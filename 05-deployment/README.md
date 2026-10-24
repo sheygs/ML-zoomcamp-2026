@@ -6,19 +6,22 @@ Official assignment: <https://github.com/DataTalksClub/machine-learning-zoomcamp
 
 ## Prerequisites
 
-- [uv](https://docs.astral.sh/uv/getting-started/installation/). If `uv sync` can't find Python 3.11.15, run `uv self update`.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/), recent enough to install Python 3.11.15. Run `uv self update` if unsure.
 - Docker, for Question 6.
 
 The locked environment uses Python `3.11.15`, scikit-learn `1.7.2`, FastAPI `0.119.1`, and Uvicorn `0.38.0`.
 
 ## Setup
 
-Run every command from this directory:
+Every command in this README runs from inside `05-deployment/`, using this module's own environment rather than the repo root's:
 
 ```bash
+deactivate          # only if the repo-root environment is active
 cd 05-deployment
 uv sync --locked
 ```
+
+To stay in the repo root instead, prefix each command with `uv run --directory 05-deployment`. If a command fails, see [Troubleshooting](#troubleshooting).
 
 Verify the model artifact:
 
@@ -62,11 +65,13 @@ Loads `pipeline.bin`, fills in missing values, and prints the probability that t
 
 ## Question 4 — serve the model
 
+Start the API and leave it running:
+
 ```bash
 uv run uvicorn predict:app --host 0.0.0.0 --port 9696
 ```
 
-In another terminal:
+In a second terminal, also inside `05-deployment/`:
 
 ```bash
 uv run python -m homework.q4
@@ -90,7 +95,7 @@ docker build -t zoomcamp-model:2026-hw5 .
 docker run --rm -p 9696:9696 zoomcamp-model:2026-hw5
 ```
 
-In another terminal:
+In a second terminal, also inside `05-deployment/`:
 
 ```bash
 python q6_test.py
@@ -158,7 +163,11 @@ To override them, copy the example file and edit it:
 cp .env.example .env
 ```
 
-The app, homework scripts, and tests read `ARTIFACTS_DIR` and `API_URL` from `.env` automatically, and a real environment variable takes precedence. The file is parsed with the same rules as `uv run --env-file` (comments, quotes, `export`, `${VAR}`), so it means the same either way. `MODEL_PATH` from the course's reference code is no longer supported, and the API refuses to start if it's set. `UVICORN_*` are read by uvicorn itself, so pass the file explicitly: `uv run --env-file .env uvicorn predict:app` locally, or `docker run --env-file .env -p 9696:9696 zoomcamp-model:2026-hw5`. Explicit `--host`/`--port` flags still win, so the Question 4 command is unaffected. `.env` is never copied into the image.
+- The app, homework scripts, and tests read `ARTIFACTS_DIR` and `API_URL` from `.env` automatically. A real environment variable takes precedence.
+- `.env` is parsed with the same rules as `uv run --env-file` (comments, quotes, `export`, `${VAR}`), so it means the same either way.
+- `UVICORN_*` are read by uvicorn itself, so pass the file explicitly: `uv run --env-file .env uvicorn predict:app`, or `docker run --env-file .env -p 9696:9696 zoomcamp-model:2026-hw5`. Explicit `--host`/`--port` flags still win, so the Question 4 command is unaffected.
+- `MODEL_PATH` from the course's reference code is no longer supported; the API refuses to start if it's set.
+- `.env` is never copied into the Docker image.
 
 ## Retraining (optional)
 
@@ -170,3 +179,12 @@ ARTIFACTS_DIR=/tmp/hw5 uv run uvicorn predict:app --host 0.0.0.0 --port 9696
 ```
 
 The tests check the graded checksum, so they fail while `ARTIFACTS_DIR` points at retrained artifacts.
+
+## Troubleshooting
+
+- **`No interpreter found for Python 3.11.15`** — uv is too old to download this Python. Run `uv self update`.
+- **`ModuleNotFoundError: No module named 'homework'`** — the command ran outside `05-deployment/`. Run `cd 05-deployment` first, or use `uv run --directory 05-deployment …`.
+- **`VIRTUAL_ENV=… does not match the project environment path`** — the repo-root environment is active. The warning is harmless; run `deactivate` to silence it.
+- **`Connection refused`** from `homework.q4`, `homework.health`, or `q6_test.py` — the API isn't running. Start the Question 4 server or the Question 6 container first.
+- **`address already in use`** (starting the Question 4 server) or **`port is already allocated`** (starting a container) — a container is already using port 9696. Stop it with `docker ps` and `docker stop <id>`.
+- **Question 6 gives unexpected results** — on macOS, Docker can start the container while the Question 4 server still holds port 9696, and requests may reach either one. Stop the server first.
