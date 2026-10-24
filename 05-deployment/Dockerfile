@@ -17,5 +17,8 @@ COPY lead_scoring/ ./lead_scoring/
 COPY homework/__init__.py homework/client.py homework/leads.py ./homework/
 COPY predict.py q6_test.py ./
 
-EXPOSE 9696
-ENTRYPOINT ["uvicorn", "predict:app", "--host", "0.0.0.0", "--port", "9696"]
+# Uvicorn reads UVICORN_* variables itself; override with `docker run -e`.
+ENV UVICORN_HOST=0.0.0.0 \
+    UVICORN_PORT=9696
+EXPOSE ${UVICORN_PORT}
+ENTRYPOINT ["uvicorn", "predict:app"]

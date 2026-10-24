@@ -6,20 +6,26 @@ import json
 from typing import Any
 from urllib.request import Request, urlopen
 
-BASE_URL = "http://localhost:9696"
+from lead_scoring.settings import get_setting
+
+BASE_URL = get_setting("API_URL", "http://localhost:9696").rstrip("/")
+
+
+def _send(request: Request) -> dict[str, Any]:
+    with urlopen(request) as response:
+        return json.load(response)
 
 
 def get_json(url: str) -> dict[str, Any]:
-    with urlopen(url) as response:
-        return json.load(response)
+    return _send(Request(url))
 
 
 def post_json(url: str, payload: dict[str, Any]) -> dict[str, Any]:
-    request = Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
+    return _send(
+        Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
     )
-    with urlopen(request) as response:
-        return json.load(response)

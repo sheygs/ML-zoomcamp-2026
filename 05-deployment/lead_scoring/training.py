@@ -18,7 +18,6 @@ from sklearn.pipeline import Pipeline, make_pipeline
 from lead_scoring.artifacts import (
     DEFAULTS_PATH,
     METADATA_PATH,
-    PROJECT_DIR,
     sha256_file,
     write_json,
 )
@@ -28,6 +27,7 @@ from lead_scoring.features import (
     TARGET,
     normalize_record,
 )
+from lead_scoring.settings import PROJECT_DIR
 
 DEFAULT_DATA = PROJECT_DIR.parent / "data" / "course_lead_scoring_2026.csv"
 RANDOM_STATE = 42

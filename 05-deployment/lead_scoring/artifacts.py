@@ -8,11 +8,13 @@ import pickle
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from lead_scoring.settings import PROJECT_DIR, get_setting
+
 if TYPE_CHECKING:
     from sklearn.pipeline import Pipeline
 
-PROJECT_DIR = Path(__file__).resolve().parents[1]
-ARTIFACTS_DIR = PROJECT_DIR / "artifacts"
+# A relative ARTIFACTS_DIR resolves against PROJECT_DIR; an absolute one is used as is.
+ARTIFACTS_DIR = PROJECT_DIR / get_setting("ARTIFACTS_DIR", "artifacts")
 PIPELINE_PATH = ARTIFACTS_DIR / "pipeline.bin"
 DEFAULTS_PATH = ARTIFACTS_DIR / "feature_defaults.json"
 METADATA_PATH = ARTIFACTS_DIR / "model_metadata.json"
