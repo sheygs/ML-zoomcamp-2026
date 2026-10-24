@@ -51,8 +51,6 @@ Setup check; not graded.
 
 `pyproject.toml` and `uv.lock` pin `scikit-learn==1.7.2`.
 
-**Answer: `1.7.2`**
-
 ## Question 3 — direct model inference
 
 ```bash
@@ -60,8 +58,6 @@ uv run python -m homework.q3
 ```
 
 Loads `pipeline.bin`, fills in missing values, and prints the probability that the lead converts.
-
-**Answer: `0.533`**
 
 ## Question 4 — serve the model
 
@@ -78,13 +74,9 @@ uv run python -m homework.q4
 uv run python -m homework.health  # asserts the checksums match model_metadata.json
 ```
 
-**Answer: `0.770`**
-
 ## Question 5 — Docker base image
 
 The [Dockerfile](Dockerfile) builds from `python:3.11.15-slim-bookworm`.
-
-**Answer: `python:3.11.15-slim-bookworm`**
 
 ## Question 6 — run the container
 
@@ -103,8 +95,6 @@ curl -s http://localhost:9696/health
 ```
 
 `q6_test.py` needs only the standard library, so any Python 3 works. `/health` should return `"status": "ok"` and the `model_sha256` from `artifacts/model_metadata.json`.
-
-**Answer: `0.770`**
 
 ## How it works
 
