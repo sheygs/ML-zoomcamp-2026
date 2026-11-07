@@ -16,7 +16,7 @@ This repository follows the structure of the official 2026 cohort while keeping 
 | 03         | [Machine Learning for Classification](./03-classification)       | ✅ Completed |
 | 04         | [Evaluation Metrics for Classification](./04-evaluation)         | ✅ Completed |
 | 05         | [Deploying Machine Learning Models](./05-deployment)             | ✅ Completed |
-| 06         | Decision Trees and Ensemble Learning                             | ⬜ Upcoming  |
+| 06         | [Decision Trees and Ensemble Learning](./06-trees)               | ✅ Completed |
 | Midterm    | Midterm Project                                                  | ⬜ Upcoming  |
 | 08         | Neural Networks and Deep Learning                                | ⬜ Upcoming  |
 | 09         | Serverless Deep Learning                                         | ⬜ Upcoming  |
@@ -84,7 +84,7 @@ For notebook reproducibility, also restart the kernel and run all cells in order
 
 ## Data
 
-The homework notebooks load the **2026 Car Fuel Efficiency** dataset from [`data/car_fuel_efficiency_2026.csv`](./data/car_fuel_efficiency_2026.csv). Both notebooks share this local copy and can run without downloading the dataset.
+The homework notebooks that use the **2026 Car Fuel Efficiency** dataset load it from [`data/car_fuel_efficiency_2026.csv`](./data/car_fuel_efficiency_2026.csv). They share this local copy and can run without downloading the dataset.
 
 Source: [official DataTalksClub CSV](https://raw.githubusercontent.com/DataTalksClub/machine-learning-zoomcamp/main/cohorts/2026/data/car_fuel_efficiency_2026.csv).
 
