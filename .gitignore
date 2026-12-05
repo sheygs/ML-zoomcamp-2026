@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Module 08: downloaded hair-type dataset
+08-deep-learning/data.zip
+08-deep-learning/data/
