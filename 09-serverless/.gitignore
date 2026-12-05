@@ -1,0 +1,5 @@
+# Checksummed assets fetched by download_assets.py
+hair_classifier_v1.onnx
+hair_classifier_v1.onnx.data
+sample.jpeg
+*.part

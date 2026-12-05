@@ -1,0 +1,20 @@
+[project]
+name = "mlzoomcamp-2026-serverless"
+version = "0.1.0"
+description = "Module 09 homework for ML Zoomcamp 2026: the hair classifier behind an AWS Lambda handler"
+# Matches the AWS Lambda Python 3.13 runtime in the Dockerfile.
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    # Same runtime pins as requirements-lambda.txt.
+    "numpy==2.3.3",
+    "onnxruntime==1.23.2",
+    "pillow==11.3.0",
+    # Notebook tooling; onnx is only used to inspect the graph.
+    "ipykernel",
+    "jupyterlab",
+    "onnx",
+]
+
+[tool.uv]
+package = false
+exclude-newer = "2026-12-07T23:59:59Z"

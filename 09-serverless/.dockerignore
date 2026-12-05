@@ -1,0 +1,7 @@
+.venv
+**/__pycache__
+tests
+*.ipynb
+.ipynb_checkpoints
+sample.jpeg
+*.part
