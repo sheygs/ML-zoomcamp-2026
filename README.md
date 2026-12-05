@@ -18,7 +18,7 @@ This repository follows the structure of the official 2026 cohort while keeping 
 | 05         | [Deploying Machine Learning Models](./05-deployment)             | ✅ Completed |
 | 06         | [Decision Trees and Ensemble Learning](./06-trees)               | ✅ Completed |
 | Midterm    | Midterm Project                                                  | ⬜ Upcoming  |
-| 08         | Neural Networks and Deep Learning                                | ⬜ Upcoming  |
+| 08         | [Neural Networks and Deep Learning](./08-deep-learning)          | ✅ Completed |
 | 09         | Serverless Deep Learning                                         | ⬜ Upcoming  |
 | 10         | Kubernetes and TensorFlow Serving                                | ⬜ Upcoming  |
 | Capstone 1 | Capstone Project                                                 | ⬜ Upcoming  |
